@@ -33,3 +33,9 @@ Thumbs.db
 # Local configuration overrides
 application-local.properties
 .env
+
+# Local H2 database files
+backend/data/
+data/
+*.mv.db
+*.trace.db

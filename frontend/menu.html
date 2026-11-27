@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Menu | Sudha Cafe</title>
+    <title>Interactive Menu &amp; Order Online | Sudha Cafe</title>
     <meta name="description" content="Explore Sudha Cafe's handcrafted menu featuring artisanal espresso, refreshing cold brews, herbal teas, gourmet sandwiches, and rich desserts in INR.">
-    
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate icon" href="favicon.ico">
@@ -34,14 +34,22 @@
                     <li><a href="menu.html" class="nav-link active">Menu</a></li>
                     <li><a href="services.html" class="nav-link">Services</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="admin.html" class="nav-link">Admin</a></li>
                     <li class="mobile-drawer-cta" style="display: none;">
-                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Explore Menu</a>
+                        <button type="button" class="btn btn-primary" style="width: 100%;" onclick="openCartDrawer()">
+                            <i class="fa-solid fa-bag-shopping"></i> View Cart (<span class="cart-count-text">0</span>)
+                        </button>
                     </li>
                 </ul>
             </nav>
 
-            <div class="nav-cta">
-                <a href="#menu-controls" class="btn btn-primary">Filter Items</a>
+            <div class="nav-cta nav-cta-group">
+                <button type="button" class="btn btn-light" style="padding: 10px 18px; font-size: 0.88rem;" onclick="openTrackModal()">
+                    <i class="fa-solid fa-magnifying-glass-location"></i> Track Order
+                </button>
+                <button type="button" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;" onclick="openCartDrawer()">
+                    <i class="fa-solid fa-bag-shopping"></i> Cart (<span class="cart-count-text">0</span>)
+                </button>
             </div>
 
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
@@ -53,13 +61,18 @@
     </header>
 
     <!-- Menu Header Section -->
-    <section class="featured-section" style="padding: 70px 0 30px 0;">
+    <section class="featured-section" style="padding: 60px 0 28px 0;">
         <div class="container text-center">
             <span class="section-badge">Fresh &amp; Handcrafted</span>
             <h1 class="section-title">Our Artisan Menu</h1>
             <p class="section-subtitle">
-                Each beverage and culinary dish is freshly prepared upon order using single-origin beans, organic herbs, and cultured butter.
+                Add your favorite brews &amp; bites to the cart and place your dine-in or takeaway order directly to our kitchen.
             </p>
+            <div class="menu-quick-actions">
+                <button type="button" class="btn btn-light" style="padding: 9px 18px; font-size: 0.88rem;" onclick="openTrackModal()">
+                    <i class="fa-solid fa-receipt"></i> Track My Order
+                </button>
+            </div>
         </div>
     </section>
 
@@ -67,10 +80,10 @@
     <section class="container menu-controls" id="menu-controls">
         <!-- Live Search Input -->
         <div class="menu-search-wrapper">
-            <input 
-                type="text" 
-                id="menu-search" 
-                class="menu-search-input" 
+            <input
+                type="text"
+                id="menu-search"
+                class="menu-search-input"
                 placeholder="Search coffee, chai, croissants, sandwiches..."
                 aria-label="Search menu items"
             >
@@ -90,11 +103,130 @@
     </section>
 
     <!-- Menu Items Grid Container -->
-    <section class="container" style="padding-bottom: 90px;">
+    <section class="container" style="padding-bottom: 100px;">
         <div class="grid-3" id="menu-grid">
-            <!-- Dynamically populated via menu.js from Spring Boot API or offline sample data -->
+            <!-- Dynamically populated via menu.js -->
         </div>
     </section>
+
+    <!-- Toast Notification -->
+    <div id="site-toast" class="site-toast" role="status" aria-live="polite"></div>
+
+    <!-- Floating Mobile/Desktop Cart Button -->
+    <button type="button" id="floating-cart-btn" class="floating-cart-btn" onclick="openCartDrawer()" aria-label="Open order cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>Cart</span>
+        <span class="floating-cart-badge cart-count-text">0</span>
+        <span class="floating-cart-total" id="floating-cart-total">₹0</span>
+    </button>
+
+    <!-- Slide-Over Cart & Checkout Drawer -->
+    <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+        <div class="cart-backdrop" onclick="closeCartDrawer()"></div>
+        <aside class="cart-panel">
+            <div class="cart-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Your Order</h3>
+                <button type="button" class="cart-close-btn" onclick="closeCartDrawer()" aria-label="Close cart">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="cart-body" id="cart-body">
+                <!-- Cart Items View -->
+                <div id="cart-items-view">
+                    <div id="cart-items-list"></div>
+
+                    <div id="cart-checkout-section" style="display: none;">
+                        <div class="cart-summary-box">
+                            <div class="cart-summary-row">
+                                <span>Subtotal</span>
+                                <strong id="cart-subtotal">₹0.00</strong>
+                            </div>
+                            <div class="cart-summary-row total">
+                                <span>Total Payable</span>
+                                <strong id="cart-total">₹0.00</strong>
+                            </div>
+                        </div>
+
+                        <form id="checkout-form" class="checkout-form">
+                            <h4>Customer Details</h4>
+                            <div class="checkout-field">
+                                <label for="order-customer-name">Full Name *</label>
+                                <input type="text" id="order-customer-name" required minlength="2" maxlength="100" placeholder="Enter your name">
+                            </div>
+                            <div class="checkout-field">
+                                <label for="order-customer-phone">Phone Number *</label>
+                                <input type="tel" id="order-customer-phone" required minlength="7" maxlength="20" placeholder="e.g. 9876543210">
+                            </div>
+                            <div class="checkout-row-2">
+                                <div class="checkout-field">
+                                    <label for="order-type">Order Type *</label>
+                                    <select id="order-type">
+                                        <option value="DINE_IN">Dine-in</option>
+                                        <option value="TAKEAWAY">Takeaway</option>
+                                    </select>
+                                </div>
+                                <div class="checkout-field" id="table-number-group">
+                                    <label for="order-table-number">Table No.</label>
+                                    <input type="text" id="order-table-number" maxlength="20" placeholder="e.g. T-05">
+                                </div>
+                            </div>
+                            <div class="checkout-field">
+                                <label for="order-notes">Special Instructions (Optional)</label>
+                                <textarea id="order-notes" rows="2" maxlength="500" placeholder="Less sugar, extra hot, no ice..."></textarea>
+                            </div>
+
+                            <div id="checkout-error" class="checkout-error" style="display: none;"></div>
+
+                            <button type="submit" id="place-order-btn" class="btn btn-primary" style="width: 100%;">
+                                <i class="fa-solid fa-check-circle"></i> Place Order Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Confirmation View -->
+                <div id="order-success-view" class="order-success-view" style="display: none;">
+                    <div class="order-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3>Order Confirmed!</h3>
+                    <p>Your order has been sent to Sudha Cafe's kitchen.</p>
+                    <div class="order-receipt-code">
+                        <span>Order Number</span>
+                        <strong id="confirmed-order-number">SC-1001</strong>
+                    </div>
+                    <p id="confirmed-order-summary" class="confirmed-summary-text"></p>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <button type="button" class="btn btn-primary" onclick="trackConfirmedOrder()">
+                            <i class="fa-solid fa-magnifying-glass-location"></i> Track Order Status
+                        </button>
+                        <button type="button" class="btn btn-light" onclick="resetCartView()">
+                            Continue Browsing Menu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div id="track-modal" class="track-modal" aria-hidden="true">
+        <div class="cart-backdrop" onclick="closeTrackModal()"></div>
+        <div class="track-modal-card">
+            <div class="cart-header">
+                <h3><i class="fa-solid fa-receipt"></i> Track Your Order</h3>
+                <button type="button" class="cart-close-btn" onclick="closeTrackModal()" aria-label="Close tracker">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div style="padding: 22px;">
+                <form id="track-order-form" class="track-form">
+                    <input type="text" id="track-order-input" placeholder="Enter Order Number (e.g. SC-1001)" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 11px 22px;">Check</button>
+                </form>
+                <div id="track-order-result" style="margin-top: 18px;"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="site-footer">
@@ -108,20 +240,6 @@
                     <p class="footer-desc">
                         A cozy haven dedicated to artisanal single-origin coffee, wholesome delicacies, and heartfelt hospitality.
                     </p>
-                    <div class="social-links">
-                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        </a>
-                        <a href="https://facebook.com" target="_blank" rel="noopener" class="social-link" title="Facebook" aria-label="Facebook">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </a>
-                        <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link" title="Twitter / X" aria-label="Twitter / X">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.95 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91v-1.68z"/></svg>
-                        </a>
-                    </div>
                 </div>
 
                 <div class="footer-col">
@@ -132,6 +250,7 @@
                         <li><a href="menu.html">→ Complete Menu</a></li>
                         <li><a href="services.html">→ Cafe Services</a></li>
                         <li><a href="contact.html">→ Contact &amp; Location</a></li>
+                        <li><a href="admin.html">→ Admin Panel</a></li>
                     </ul>
                 </div>
 
@@ -139,25 +258,19 @@
                     <h4>Opening Hours</h4>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Mon – Fri:</strong> 8:00 AM – 10:00 PM</p>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Sat – Sun:</strong> 8:00 AM – 11:00 PM</p>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 10px; font-style: italic;">
-                        *Configurable sample schedule
-                    </p>
                 </div>
 
                 <div class="footer-col">
                     <h4>Contact Us</h4>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="margin-right: 6px; color: var(--color-caramel);"></i> 42 Heritage Promenade, Coffee Street</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="margin-right: 6px; color: var(--color-caramel);"></i> +91 98765 43210 (Demo)</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="margin-right: 6px; color: var(--color-caramel);"></i> +91 98765 43210</p>
                     <p style="font-size: 0.9rem; margin-bottom: 12px;"><i class="fa-solid fa-envelope" style="margin-right: 6px; color: var(--color-caramel);"></i> hello@sudhacafe.example.com</p>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); font-style: italic;">
-                        *Configurable demo coordinates
-                    </p>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <p>&copy; 2026 Sudha Cafe. All rights reserved.</p>
-                <p class="project-credit-tag">BCA 5th Semester Minor Project | Full Stack Java Spring Boot &amp; MySQL</p>
+                <p class="project-credit-tag">Full-Stack Java Spring Boot Web Application</p>
             </div>
         </div>
     </footer>

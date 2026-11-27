@@ -4,7 +4,8 @@
  * Implements strict client-side validation and rich success/error banners.
  */
 
-const CONTACT_API_URL = 'http://localhost:8080/api/contact';
+const API_ORIGIN = window.location.protocol === 'file:' ? 'http://localhost:8080' : '';
+const CONTACT_API_URL = `${API_ORIGIN}/api/contact`;
 
 document.addEventListener('DOMContentLoaded', () => {
     initContactForm();

@@ -1,6 +1,7 @@
 package com.sudhacafe.service;
 
 import com.sudhacafe.dto.ContactRequest;
+import com.sudhacafe.exception.ResourceNotFoundException;
 import com.sudhacafe.model.ContactMessage;
 import com.sudhacafe.repository.ContactMessageRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +24,6 @@ public class ContactService {
         this.contactMessageRepository = contactMessageRepository;
     }
 
-    /**
-     * Validate and save a customer contact enquiry into the database.
-     */
     public ContactMessage saveMessage(ContactRequest request) {
         ContactMessage message = new ContactMessage(
                 request.getName().trim(),
@@ -36,11 +34,15 @@ public class ContactService {
         return contactMessageRepository.save(message);
     }
 
-    /**
-     * Retrieve all customer messages (for administrative review).
-     */
     @Transactional(readOnly = true)
     public List<ContactMessage> getAllMessages() {
         return contactMessageRepository.findAllByOrderByCreatedAtDesc();
+    }
+
+    public void deleteMessage(Long id) {
+        if (!contactMessageRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Contact message with ID " + id + " not found");
+        }
+        contactMessageRepository.deleteById(id);
     }
 }

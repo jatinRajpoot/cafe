@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Sudha Cafe</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.ico">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- Toast Notification Container -->
+    <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="admin-login-screen">
+        <div class="admin-login-card">
+            <a href="index.html" class="admin-back-link">
+                <i class="fa-solid fa-arrow-left"></i> Back to Cafe Website
+            </a>
+            <div class="admin-login-brand">
+                <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                <div>
+                    <h1>Sudha Cafe</h1>
+                    <p>Admin Control Panel</p>
+                </div>
+            </div>
+
+            <form id="admin-login-form" class="admin-login-form">
+                <div class="admin-field">
+                    <label for="admin-username">Username</label>
+                    <input type="text" id="admin-username" value="admin" required autocomplete="username" placeholder="Enter admin username">
+                </div>
+                <div class="admin-field">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" value="admin123" required autocomplete="current-password" placeholder="Enter admin password">
+                </div>
+                <div id="login-error" class="admin-error-box" style="display: none;"></div>
+                <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%;">
+                    <i class="fa-solid fa-lock-open"></i> Sign In to Dashboard
+                </button>
+            </form>
+
+            <div class="admin-login-hint">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Default login: <strong>admin</strong> / <strong>admin123</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD ==================== -->
+    <div id="admin-app" class="admin-app" style="display: none;">
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+        <!-- Sidebar -->
+        <aside id="admin-sidebar" class="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo" style="color: #fff;">
+                    <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <span>Sudha Cafe</span>
+                </a>
+                <button id="close-sidebar-btn" class="sidebar-close-btn" aria-label="Close sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="sidebar-link active" data-tab="overview">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="sidebar-link" data-tab="orders">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Orders</span>
+                    <span id="nav-pending-badge" class="sidebar-badge" style="display: none;">0</span>
+                </button>
+                <button class="sidebar-link" data-tab="menu">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Menu &amp; Rates</span>
+                </button>
+                <button class="sidebar-link" data-tab="messages">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Messages</span>
+                    <span id="nav-messages-badge" class="sidebar-badge secondary" style="display: none;">0</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-action-link">
+                    <i class="fa-solid fa-store"></i> View Live Website
+                </a>
+                <button id="admin-logout-btn" class="sidebar-logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="admin-main">
+            <!-- Top Bar -->
+            <header class="admin-topbar">
+                <div class="topbar-left">
+                    <button id="open-sidebar-btn" class="topbar-menu-btn" aria-label="Open navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h2 id="page-title">Dashboard Overview</h2>
+                        <p id="page-subtitle" class="topbar-subtitle">Live cafe performance &amp; quick actions</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button id="refresh-all-btn" class="btn btn-light btn-sm">
+                        <i class="fa-solid fa-rotate"></i> <span>Refresh</span>
+                    </button>
+                    <div class="admin-user-pill">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span id="admin-user-name">admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <main class="admin-content">
+
+                <!-- TAB 1: OVERVIEW -->
+                <section id="tab-overview" class="admin-tab active">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon revenue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Total Revenue</span>
+                                <strong id="kpi-revenue" class="kpi-value">₹0.00</strong>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon orders"><i class="fa-solid fa-clock"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Active Orders</span>
+                                <strong id="kpi-active-orders" class="kpi-value">0</strong>
+                                <span id="kpi-total-orders" class="kpi-sub">0 total orders</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon menu"><i class="fa-solid fa-mug-hot"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Menu Items</span>
+                                <strong id="kpi-menu-count" class="kpi-value">0</strong>
+                                <span id="kpi-available-count" class="kpi-sub">0 available</span>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon messages"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="kpi-info">
+                                <span class="kpi-label">Enquiries</span>
+                                <strong id="kpi-messages-count" class="kpi-value">0</strong>
+                                <span class="kpi-sub">Contact messages</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-panel-card">
+                        <div class="panel-card-header">
+                            <h3><i class="fa-solid fa-bolt"></i> Recent Orders</h3>
+                            <button class="btn btn-light btn-sm" onclick="switchTab('orders')">View All Orders</button>
+                        </div>
+                        <div id="overview-recent-orders" class="orders-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: ORDERS MANAGEMENT -->
+                <section id="tab-orders" class="admin-tab">
+                    <div class="admin-toolbar">
+                        <div class="status-filter-pills" id="order-status-filters">
+                            <button class="filter-pill active" data-status="ALL">All</button>
+                            <button class="filter-pill" data-status="PENDING">Pending</button>
+                            <button class="filter-pill" data-status="PREPARING">Preparing</button>
+                            <button class="filter-pill" data-status="READY">Ready</button>
+                            <button class="filter-pill" data-status="COMPLETED">Completed</button>
+                            <button class="filter-pill" data-status="CANCELLED">Cancelled</button>
+                        </div>
+                    </div>
+
+                    <div id="orders-container" class="orders-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </section>
+
+                <!-- TAB 3: MENU & RATES MANAGEMENT -->
+                <section id="tab-menu" class="admin-tab">
+                    <div class="admin-toolbar menu-toolbar">
+                        <div class="toolbar-filters">
+                            <div class="admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="admin-menu-search" placeholder="Search items by name or category...">
+                            </div>
+                            <select id="admin-category-filter" class="admin-select">
+                                <option value="ALL">All Categories</option>
+                                <option value="Coffee">Coffee</option>
+                                <option value="Tea">Tea</option>
+                                <option value="Cold Beverages">Cold Beverages</option>
+                                <option value="Snacks">Snacks</option>
+                                <option value="Sandwiches">Sandwiches</option>
+                                <option value="Desserts">Desserts</option>
+                            </select>
+                        </div>
+                        <button id="open-add-menu-btn" class="btn btn-primary btn-sm">
+                            <i class="fa-solid fa-plus"></i> Add New Item
+                        </button>
+                    </div>
+
+                    <div class="admin-panel-card no-pad">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Category</th>
+                                        <th>Rate (₹)</th>
+                                        <th>Availability</th>
+                                        <th style="text-align: right;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-menu-tbody">
+                                    <!-- Populated via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 4: CONTACT MESSAGES -->
+                <section id="tab-messages" class="admin-tab">
+                    <div id="messages-container" class="messages-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT MENU ITEM MODAL ==================== -->
+    <div id="menu-modal" class="admin-modal" aria-hidden="true">
+        <div class="admin-modal-backdrop" onclick="closeMenuModal()"></div>
+        <div class="admin-modal-content">
+            <div class="admin-modal-header">
+                <h3 id="menu-modal-title">Add Menu Item</h3>
+                <button class="modal-close-btn" onclick="closeMenuModal()" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="menu-item-form" class="admin-modal-form">
+                <input type="hidden" id="item-id">
+
+                <div class="form-row-2">
+                    <div class="admin-field">
+                        <label for="item-name">Item Name *</label>
+                        <input type="text" id="item-name" required minlength="2" maxlength="100" placeholder="e.g. Hazelnut Latte">
+                    </div>
+                    <div class="admin-field">
+                        <label for="item-category">Category *</label>
+                        <select id="item-category" required>
+                            <option value="Coffee">Coffee</option>
+                            <option value="Tea">Tea</option>
+                            <option value="Cold Beverages">Cold Beverages</option>
+                            <option value="Snacks">Snacks</option>
+                            <option value="Sandwiches">Sandwiches</option>
+                            <option value="Desserts">Desserts</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="admin-field">
+                        <label for="item-price">Price / Rate (₹) *</label>
+                        <input type="number" id="item-price" required min="1" step="0.5" placeholder="e.g. 199">
+                    </div>
+                    <div class="admin-field">
+                        <label for="item-available">Availability</label>
+                        <select id="item-available">
+                            <option value="true">Available Today</option>
+                            <option value="false">Sold Out</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="admin-field">
+                    <label for="item-image">Image URL (optional)</label>
+                    <input type="url" id="item-image" placeholder="https://images.unsplash.com/...">
+                </div>
+
+                <div class="admin-field">
+                    <label for="item-description">Description *</label>
+                    <textarea id="item-description" rows="3" required maxlength="500" placeholder="Short description of ingredients and taste..."></textarea>
+                </div>
+
+                <div class="admin-modal-footer">
+                    <button type="button" class="btn btn-light btn-sm" onclick="closeMenuModal()">Cancel</button>
+                    <button type="submit" id="save-menu-btn" class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-floppy-disk"></i> Save Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

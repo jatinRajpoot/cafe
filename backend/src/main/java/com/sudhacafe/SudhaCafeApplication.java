@@ -15,10 +15,12 @@ public class SudhaCafeApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(SudhaCafeApplication.class, args);
-        System.out.println("==================================================");
-        System.out.println("  ☕ Sudha Cafe Backend Server is Running!        ");
-        System.out.println("  Access REST API at: http://localhost:8080/api   ");
-        System.out.println("  Menu endpoint:      http://localhost:8080/api/menu");
-        System.out.println("==================================================");
+        System.out.println("======================================================");
+        System.out.println("  Sudha Cafe Full-Stack Server is Running!");
+        System.out.println("  Website:     http://localhost:8080/");
+        System.out.println("  Menu:        http://localhost:8080/menu.html");
+        System.out.println("  Admin Panel: http://localhost:8080/admin.html");
+        System.out.println("  REST API:    http://localhost:8080/api/menu");
+        System.out.println("======================================================");
     }
 }

@@ -3,22 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sudha Cafe | A Little Happiness in Every Cup</title>
-    <meta name="description" content="Welcome to Sudha Cafe - Freshly brewed specialty coffee, artisanal teas, handcrafted paninis, and decadent desserts in a warm, cozy ambiance.">
-    
-    <!-- Open Graph Metadata -->
-    <meta property="og:title" content="Sudha Cafe - Specialty Coffee & Delights">
-    <meta property="og:description" content="Freshly brewed coffee, delightful bites, and moments worth slowing down for.">
-    <meta property="og:type" content="website">
+    <title>Sudha Cafe | Specialty Coffee &amp; Artisan Bakery</title>
+    <meta name="description" content="Welcome to Sudha Cafe — Freshly roasted specialty coffee, artisanal teas, handcrafted paninis, and decadent desserts in a warm, cozy ambiance.">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate icon" href="favicon.ico">
-
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- CSS Stylesheets -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -39,14 +29,15 @@
                     <li><a href="menu.html" class="nav-link">Menu</a></li>
                     <li><a href="services.html" class="nav-link">Services</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="admin.html" class="nav-link">Admin</a></li>
                     <li class="mobile-drawer-cta" style="display: none;">
-                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Explore Menu</a>
+                        <a href="menu.html" class="btn btn-primary" style="width: 100%;">Order Now</a>
                     </li>
                 </ul>
             </nav>
 
             <div class="nav-cta">
-                <a href="menu.html" class="btn btn-primary" id="nav-explore-btn">Explore Menu</a>
+                <a href="menu.html" class="btn btn-primary" id="nav-explore-btn">Order Now</a>
             </div>
 
             <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
@@ -57,53 +48,70 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Editorial Split Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <div class="hero-content">
-                <div class="hero-tagline">
-                    <span><i class="fa-solid fa-sparkles"></i></span> Premium Specialty Coffee &amp; Bakery
-                </div>
-                <h1 class="hero-title">A Little Happiness in Every Cup</h1>
-                <p class="hero-subtitle">
-                    Freshly brewed coffee, delightful bites, and moments worth slowing down for. Roasted from single-origin beans and served with warm hospitality.
-                </p>
-                <div class="hero-buttons">
-                    <a href="menu.html" class="btn btn-primary" id="hero-menu-btn">Explore Our Menu</a>
-                    <a href="about.html" class="btn btn-secondary" id="hero-about-btn">Discover Our Story</a>
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tagline">
+                        <i class="fa-solid fa-mug-saucer"></i> Small-Batch Roastery &amp; Bakery
+                    </div>
+                    <h1 class="hero-title">A Little <em>Happiness</em> in Every Cup</h1>
+                    <p class="hero-subtitle">
+                        Freshly pulled single-origin espresso, warm butter croissants, and unhurried conversations. Crafted fresh every morning and ready for dine-in or takeaway.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="menu.html" class="btn btn-primary" id="hero-menu-btn">
+                            <i class="fa-solid fa-bag-shopping"></i> Order From Menu
+                        </a>
+                        <a href="about.html" class="btn btn-secondary" id="hero-about-btn">Our Story</a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>100%</h3>
+                            <p>Arabica Beans</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>19+</h3>
+                            <p>Artisan Items</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4.9 <i class="fa-solid fa-star" style="font-size: 0.7em; color: var(--color-gold);"></i></h3>
+                            <p>Guest Rating</p>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <h3>100%</h3>
-                        <p>Arabica Beans</p>
+                <!-- Glassmorphic Signature Spotlight -->
+                <div class="hero-spotlight-card">
+                    <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=700&q=85" alt="Velvet Cappuccino" class="hero-spotlight-img">
+                    <div class="hero-spotlight-meta">
+                        <span class="hero-spotlight-tag"><i class="fa-solid fa-fire"></i> Barista's Signature</span>
+                        <span class="hero-spotlight-price">₹189</span>
                     </div>
-                    <div class="stat-item">
-                        <h3>18+</h3>
-                        <p>Artisan Recipes</p>
-                    </div>
-                    <div class="stat-item">
-                        <h3>4.9 <i class="fa-solid fa-star" style="font-size: 0.75em; color: var(--color-caramel);"></i></h3>
-                        <p>Customer Rating</p>
-                    </div>
+                    <h3>Velvet Cappuccino</h3>
+                    <p>Double-shot Chikmagalur Arabica folded into silky micro-foamed milk with a dusting of Dutch cocoa.</p>
+                    <a href="menu.html" class="btn btn-accent" style="width: 100%; padding: 11px 20px;">
+                        Order Now <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Menu Items Section -->
-    <section class="featured-section" id="featured">
+    <!-- Featured Menu Items Section (Synced Live with Database) -->
+    <section class="featured-section reveal" id="featured">
         <div class="container">
             <div class="text-center">
                 <span class="section-badge">Chef's Recommendations</span>
                 <h2 class="section-title">Featured Delights</h2>
                 <p class="section-subtitle">
-                    Handcrafted beverages and gourmet savory selections curated daily by our master baristas and chefs.
+                    Handcrafted beverages and gourmet bites prepared fresh to order by our baristas and kitchen team.
                 </p>
             </div>
 
             <div class="grid-3" id="featured-grid">
-                <!-- Card 1 -->
                 <article class="menu-card">
                     <div class="menu-card-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" alt="Velvet Cappuccino" class="menu-card-img" loading="lazy">
@@ -115,12 +123,11 @@
                         <p class="menu-card-desc">Classic espresso topped with silky, velvety steamed milk and a dusting of Dutch cocoa.</p>
                         <div class="menu-card-footer">
                             <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
+                            <a href="menu.html" class="btn btn-light" style="padding: 7px 16px; font-size: 0.84rem;">Order Now</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 2 -->
                 <article class="menu-card">
                     <div class="menu-card-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" alt="Caramel Macchiato" class="menu-card-img" loading="lazy">
@@ -132,12 +139,11 @@
                         <p class="menu-card-desc">Freshly steamed milk with vanilla syrup marked with espresso and drizzled with caramel.</p>
                         <div class="menu-card-footer">
                             <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
+                            <a href="menu.html" class="btn btn-light" style="padding: 7px 16px; font-size: 0.84rem;">Order Now</a>
                         </div>
                     </div>
                 </article>
 
-                <!-- Card 3 -->
                 <article class="menu-card">
                     <div class="menu-card-img-wrapper">
                         <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" alt="Masala Chai Royale" class="menu-card-img" loading="lazy">
@@ -149,77 +155,28 @@
                         <p class="menu-card-desc">Traditional slow-brewed Assam CTC black tea infused with cardamom, ginger, and whole milk.</p>
                         <div class="menu-card-footer">
                             <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card 4 -->
-                <article class="menu-card">
-                    <div class="menu-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" alt="Classic Iced Cold Brew" class="menu-card-img" loading="lazy">
-                        <span class="menu-card-category">Cold Beverages</span>
-                        <span class="menu-card-price-badge">₹209.00</span>
-                    </div>
-                    <div class="menu-card-body">
-                        <h3 class="menu-card-title">Classic Iced Cold Brew</h3>
-                        <p class="menu-card-desc">Steeped for 18 hours in cold filtered water for an ultra-smooth, naturally sweet coffee punch.</p>
-                        <div class="menu-card-footer">
-                            <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card 5 -->
-                <article class="menu-card">
-                    <div class="menu-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Gourmet Paneer Tikka Panini" class="menu-card-img" loading="lazy">
-                        <span class="menu-card-category">Sandwiches</span>
-                        <span class="menu-card-price-badge">₹229.00</span>
-                    </div>
-                    <div class="menu-card-body">
-                        <h3 class="menu-card-title">Paneer Tikka Panini</h3>
-                        <p class="menu-card-desc">Char-grilled cottage cheese cubes with tandoori spices, bell peppers, and molten mozzarella.</p>
-                        <div class="menu-card-footer">
-                            <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Card 6 -->
-                <article class="menu-card">
-                    <div class="menu-card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Belgian Dark Chocolate Lava Cake" class="menu-card-img" loading="lazy">
-                        <span class="menu-card-category">Desserts</span>
-                        <span class="menu-card-price-badge">₹199.00</span>
-                    </div>
-                    <div class="menu-card-body">
-                        <h3 class="menu-card-title">Dark Chocolate Lava Cake</h3>
-                        <p class="menu-card-desc">Decadent warm chocolate cake with a molten truffle center, dusted with fine icing sugar.</p>
-                        <div class="menu-card-footer">
-                            <span class="badge-available">Available Today</span>
-                            <a href="menu.html" class="btn btn-light" style="padding: 7px 18px; font-size: 0.85rem;">View in Menu</a>
+                            <a href="menu.html" class="btn btn-light" style="padding: 7px 16px; font-size: 0.84rem;">Order Now</a>
                         </div>
                     </div>
                 </article>
             </div>
 
-            <div class="text-center" style="margin-top: 50px;">
-                <a href="menu.html" class="btn btn-primary" id="view-full-menu-btn">View Full Menu (18+ Items)</a>
+            <div class="text-center" style="margin-top: 48px;">
+                <a href="menu.html" class="btn btn-primary" id="view-full-menu-btn">
+                    Explore Full Menu &amp; Order <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Why Choose Us Section -->
-    <section class="why-us-section" id="why-us">
+    <section class="why-us-section reveal" id="why-us">
         <div class="container">
             <div class="text-center">
-                <span class="section-badge">Our Commitment</span>
-                <h2 class="section-title">Why Choose Sudha Cafe</h2>
+                <span class="section-badge">Our Craft</span>
+                <h2 class="section-title">Why Guests Love Sudha Cafe</h2>
                 <p class="section-subtitle">
-                    We treat coffee brewing as both an art and a science, committed to sustainable sourcing and genuine warmth.
+                    We treat coffee brewing as both craft and hospitality — from ethical farm sourcing to the final pour.
                 </p>
             </div>
 
@@ -227,42 +184,43 @@
                 <div class="feature-box">
                     <div class="feature-icon-wrapper"><i class="fa-solid fa-seedling"></i></div>
                     <h3 class="feature-title">Fresh Ingredients</h3>
-                    <p class="feature-desc">Locally sourced farm produce, organic whole spices, and artisan bread baked fresh every single morning.</p>
+                    <p class="feature-desc">Locally sourced farm produce, organic whole spices, and artisan bread baked fresh every morning.</p>
                 </div>
 
                 <div class="feature-box">
                     <div class="feature-icon-wrapper"><i class="fa-solid fa-mug-saucer"></i></div>
-                    <h3 class="feature-title">Quality Coffee</h3>
-                    <p class="feature-desc">100% Arabica beans ethically sourced from shade-grown estates in Chikmagalur and freshly ground per cup.</p>
+                    <h3 class="feature-title">Single-Origin Coffee</h3>
+                    <p class="feature-desc">100% Arabica beans ethically sourced from shade-grown estates in Chikmagalur and ground to order.</p>
                 </div>
 
                 <div class="feature-box">
                     <div class="feature-icon-wrapper"><i class="fa-solid fa-couch"></i></div>
                     <h3 class="feature-title">Cozy Atmosphere</h3>
-                    <p class="feature-desc">Warm aesthetic lighting, mellow acoustic playlists, plush seating, and high-speed Wi-Fi for work or leisure.</p>
+                    <p class="feature-desc">Warm lighting, acoustic playlists, comfortable booths, and fast Wi-Fi for work or unhurried breaks.</p>
                 </div>
 
                 <div class="feature-box">
-                    <div class="feature-icon-wrapper"><i class="fa-solid fa-heart"></i></div>
-                    <h3 class="feature-title">Friendly Service</h3>
-                    <p class="feature-desc">Passionate baristas dedicated to remembering your favorite brew and crafting every order with a genuine smile.</p>
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="feature-title">Seamless Ordering</h3>
+                    <p class="feature-desc">Order right from your table or ahead for takeaway, and track your brew live until it is ready.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Special Offers Banner Section -->
-    <section class="special-offer-section" id="offers">
+    <section class="special-offer-section reveal" id="offers">
         <div class="container">
             <div class="offer-card">
                 <div class="offer-content">
-                    <span class="offer-badge">Limited Time Promotion</span>
+                    <span class="offer-badge">House Pairing Special</span>
                     <h2 class="offer-title">Coffee &amp; Dessert Delight Combo</h2>
                     <p class="offer-desc">
-                        Pair any handcrafted specialty beverage with our signature Belgian Chocolate Lava Cake or New York Cheesecake and enjoy an exclusive 25% discount.
+                        Pair any handcrafted specialty beverage with our signature Belgian Chocolate Lava Cake or New York Cheesecake and enjoy 25% off your dessert.
                     </p>
-                    <a href="menu.html" class="btn btn-primary" id="claim-offer-btn">Explore Combo Menu</a>
-                    <p class="offer-disclaimer">*Illustrative promotional offer designed for BCA Minor Project demonstration.</p>
+                    <a href="menu.html" class="btn btn-accent" id="claim-offer-btn">
+                        Build Your Combo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
                 </div>
                 <div class="offer-visual">
                     <div class="offer-circle">
@@ -276,13 +234,13 @@
     </section>
 
     <!-- Cafe Experience Gallery Section -->
-    <section class="experience-section" id="experience">
+    <section class="experience-section reveal" id="experience">
         <div class="container">
             <div class="text-center">
                 <span class="section-badge">Atmosphere</span>
-                <h2 class="section-title">The Cafe Experience</h2>
+                <h2 class="section-title">Inside Sudha Cafe</h2>
                 <p class="section-subtitle">
-                    Immerse yourself in our tranquil space designed for slow mornings, productive afternoons, and cozy evening reunions.
+                    Designed for slow mornings, focused afternoons, and warm evening catch-ups.
                 </p>
             </div>
 
@@ -326,67 +284,61 @@
     </section>
 
     <!-- Customer Testimonials Section -->
-    <section class="testimonials-section" id="testimonials">
+    <section class="testimonials-section reveal" id="testimonials">
         <div class="container">
             <div class="text-center">
                 <span class="section-badge">Community Love</span>
                 <h2 class="section-title">What Our Guests Say</h2>
                 <p class="section-subtitle">
-                    Honest feedback from coffee lovers who make Sudha Cafe their everyday home away from home.
+                    Words from regulars who make Sudha Cafe part of their daily ritual.
                 </p>
             </div>
 
             <div class="grid-3">
-                <!-- Testimonial 1 -->
                 <div class="testimonial-card">
                     <div>
                         <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                         <p class="testimonial-quote">
-                            "The Velvet Cappuccino and warm Croissants at Sudha Cafe are unmatched. The ambiance is so calming that I spend hours here coding and reading."
+                            "The Velvet Cappuccino and warm butter croissants are unmatched. The ambiance is so calm that I spend hours here working and reading."
                         </p>
                     </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Aanya Sharma" class="author-avatar" loading="lazy">
                         <div class="author-info">
                             <h4>Aanya Sharma</h4>
-                            <p>Software Engineer</p>
-                            <span class="sample-tag">(Sample Student Demo Review)</span>
+                            <p>Product Designer</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimonial 2 -->
                 <div class="testimonial-card">
                     <div>
                         <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                         <p class="testimonial-quote">
-                            "Their Cold Brew steeped for 18 hours is clean, sweet, and totally addictive. Plus the baristas are genuinely courteous and know their coffee craft!"
+                            "Their 18-hour Cold Brew is crisp, naturally sweet, and smooth. Ordering straight from the table and seeing live status updates is super convenient."
                         </p>
                     </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Rohan Verma" class="author-avatar" loading="lazy">
                         <div class="author-info">
                             <h4>Rohan Verma</h4>
-                            <p>Creative Designer</p>
-                            <span class="sample-tag">(Sample Student Demo Review)</span>
+                            <p>Creative Director</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Testimonial 3 -->
                 <div class="testimonial-card">
                     <div>
                         <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
                         <p class="testimonial-quote">
-                            "Sudha Cafe hosted our college project team meetup effortlessly. The Paneer Panini and Belgian Lava Cake were huge hits with everyone."
+                            "Sudha Cafe hosted our weekend team meetup effortlessly. The Paneer Tikka Panini and Belgian Lava Cake were instant favorites for everyone."
                         </p>
                     </div>
                     <div class="testimonial-author">
                         <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Priya Nair" class="author-avatar" loading="lazy">
                         <div class="author-info">
                             <h4>Priya Nair</h4>
-                            <p>Student &amp; Writer</p>
-                            <span class="sample-tag">(Sample Student Demo Review)</span>
+                            <p>Author &amp; Regular Guest</p>
                         </div>
                     </div>
                 </div>
@@ -398,12 +350,12 @@
     <section class="cta-section" id="cta">
         <div class="container">
             <div class="cta-box">
-                <span class="section-badge" style="background: rgba(255,255,255,0.15); color: var(--color-gold);">Join Us Today</span>
+                <span class="section-badge" style="background: rgba(255,255,255,0.12); color: var(--color-gold);">Visit or Order Online</span>
                 <h2 class="cta-title">Your Perfect Coffee Moment Awaits</h2>
                 <p class="cta-subtitle">
-                    Step inside for your morning wake-up cup, an afternoon treat, or quiet evening conversations. We look forward to serving you!
+                    Drop in for your morning espresso, an afternoon treat, or order directly online for quick table service and takeaway.
                 </p>
-                <a href="menu.html" class="btn btn-primary" id="cta-explore-btn">Explore Menu</a>
+                <a href="menu.html" class="btn btn-accent" id="cta-explore-btn">Explore Menu &amp; Order</a>
             </div>
         </div>
     </section>
@@ -413,12 +365,12 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <div class="logo" style="color: #FFFFFF; margin-bottom: 15px;">
+                    <div class="logo" style="color: #FFFFFF; margin-bottom: 14px;">
                         <div class="logo-icon"><i class="fa-solid fa-mug-hot"></i></div>
                         <span>Sudha Cafe</span>
                     </div>
                     <p class="footer-desc">
-                        A cozy haven dedicated to artisanal single-origin coffee, wholesome delicacies, and heartfelt hospitality.
+                        A cozy haven dedicated to artisanal single-origin coffee, wholesome bakes, and heartfelt hospitality.
                     </p>
                     <div class="social-links">
                         <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" title="Instagram" aria-label="Instagram">
@@ -429,9 +381,6 @@
                         </a>
                         <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link" title="Twitter / X" aria-label="Twitter / X">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                        </a>
-                        <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link" title="LinkedIn" aria-label="LinkedIn">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.95 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91v-1.68z"/></svg>
                         </a>
                     </div>
                 </div>
@@ -444,6 +393,7 @@
                         <li><a href="menu.html">→ Complete Menu</a></li>
                         <li><a href="services.html">→ Cafe Services</a></li>
                         <li><a href="contact.html">→ Contact &amp; Location</a></li>
+                        <li><a href="admin.html">→ Admin Panel</a></li>
                     </ul>
                 </div>
 
@@ -451,30 +401,23 @@
                     <h4>Opening Hours</h4>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Mon – Fri:</strong> 8:00 AM – 10:00 PM</p>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Sat – Sun:</strong> 8:00 AM – 11:00 PM</p>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 10px; font-style: italic;">
-                        *Configurable sample schedule
-                    </p>
                 </div>
 
                 <div class="footer-col">
                     <h4>Contact Us</h4>
                     <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="margin-right: 6px; color: var(--color-caramel);"></i> 42 Heritage Promenade, Coffee Street</p>
-                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="margin-right: 6px; color: var(--color-caramel);"></i> +91 98765 43210 (Demo)</p>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="margin-right: 6px; color: var(--color-caramel);"></i> +91 98765 43210</p>
                     <p style="font-size: 0.9rem; margin-bottom: 12px;"><i class="fa-solid fa-envelope" style="margin-right: 6px; color: var(--color-caramel);"></i> hello@sudhacafe.example.com</p>
-                    <p style="font-size: 0.8rem; color: rgba(255,255,255,0.5); font-style: italic;">
-                        *Configurable demo coordinates
-                    </p>
                 </div>
             </div>
 
             <div class="footer-bottom">
                 <p>&copy; 2026 Sudha Cafe. All rights reserved.</p>
-                <p class="project-credit-tag">BCA 5th Semester Minor Project | Full Stack Java Spring Boot &amp; MySQL</p>
+                <p class="project-credit-tag">Crafted with care &amp; freshly roasted beans</p>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script src="js/main.js"></script>
 </body>
 </html>
