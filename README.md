@@ -19,7 +19,7 @@ No MySQL, no XAMPP, no Python, no Node.js, and no VS Code extensions are require
   ```powershell
   .\start.bat
   ```
-  *(Or `.\start.ps1` in PowerShell. Pass `.\start.bat --build` if you ever edit Java code.)*
+  *(Pass `.\start.bat --build` if you ever edit Java code.)*
 
 That single command automatically builds the app (on first run), starts **both the frontend and backend** together, initializes the built-in database, and opens your browser to:
 
